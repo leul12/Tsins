@@ -7,14 +7,21 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "plugins": ["expo-notifications"],
+    "plugins": [
+      "expo-notifications",
+      "@sentry/react-native",
+      "expo-sharing",
+      "expo-status-bar"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.tsinsagar.app"
     },
     "android": {
       "package": "com.tsinsagar.app",
-      "permissions": ["POST_NOTIFICATIONS"]
+      "permissions": [
+        "POST_NOTIFICATIONS"
+      ]
     }
   }
 }
