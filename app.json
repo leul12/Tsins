@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Tsins Agar",
+    "slug": "tsins-agar",
+    "scheme": "tsinsagar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-notifications"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tsinsagar.app"
+    },
+    "android": {
+      "package": "com.tsinsagar.app",
+      "permissions": ["POST_NOTIFICATIONS"]
+    }
+  }
+}
