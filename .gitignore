@@ -1,6 +1,39 @@
+# Dependencies and build output
 node_modules/
 .expo/
 dist/
 web-build/
-.env
 *.log
+*.tsbuildinfo
+
+# Built apps and upload archives (publish these on the website, not here)
+*.apk
+*.aab
+*.apks
+*.zip
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Signing keys and credentials
+*.keystore
+*.jks
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+keystore.properties
+key.properties
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+.netrc
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

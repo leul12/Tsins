@@ -4,7 +4,8 @@ import { createClient } from "@supabase/supabase-js";
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
-if (url && !url.startsWith("https://")) {
+// Development builds may use a local test server over HTTP.
+if (url && !url.startsWith("https://") && !__DEV__) {
   throw new Error("Supabase must use HTTPS for encrypted data in transit.");
 }
 

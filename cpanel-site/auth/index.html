@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f1">
+    <meta name="description" content="Finish setting up your Tsins Agar account.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://pxnqywtgoxeaumkiisad.supabase.co; form-action 'none'; base-uri 'none'">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Your account | Tsins Agar</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Tsins Agar home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 34S5 25.7 5 15.6C5 10.5 8.7 7 13 7c3.3 0 5.7 2 7 4.6C21.3 9 24 7 27.2 7 31.5 7 35 10.5 35 15.6 35 25.7 20 34 20 34Z" fill="currentColor"/><path d="M13 21h4l2-5 3.2 9 2-4H29" stroke="#F8F7F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>tsins <strong>agar</strong></span></a>
+      </nav>
+    </header>
+    <main class="doc shell" id="main">
+      <h1 id="title">One moment…</h1>
+      <p id="intro">Checking your link.</p>
+      <form id="password-form" class="doc-card" hidden>
+        <p>Account: <b id="email"></b></p>
+        <input id="username" type="email" autocomplete="username" hidden>
+        <label for="password">New password</label>
+        <input id="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="hint">
+        <p id="hint">At least 8 characters.</p>
+        <label for="repeat">Repeat password</label>
+        <input id="repeat" type="password" autocomplete="new-password" minlength="8" required>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <button class="button button-primary" id="save" type="submit">Save password</button>
+      </form>
+      <section class="doc-card" id="install" hidden>
+        <h2>Get the app</h2>
+        <ol>
+          <li>On your Android phone, <a href="/downloads/TsinsAgar-Android.apk" download>download Tsins Agar</a> (about 46 MB).</li>
+          <li>Open the downloaded file. If Android asks, allow installs from your browser.</li>
+          <li>Open the app, choose <b>Sign in</b>, and use your email and password.</li>
+        </ol>
+      </section>
+      <noscript><p>Please turn on JavaScript to finish this step.</p></noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-bottom">
+        <span>© 2026 Tsins Agar</span>
+        <span><a href="/privacy/">Privacy policy</a> · <a href="/delete-account/">Delete your account</a></span>
+        <span>Tracking and reminders only · Not medical advice</span>
+      </div>
+    </footer>
+    <script src="/auth/auth.js"></script>
+  </body>
+</html>

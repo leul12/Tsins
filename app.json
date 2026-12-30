@@ -4,14 +4,25 @@
     "slug": "tsins-agar",
     "scheme": "tsinsagar",
     "version": "1.0.0",
+    "icon": "./cpanel-site/apple-touch-icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./cpanel-site/apple-touch-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F8F7F1"
+    },
     "newArchEnabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
     "plugins": [
       "expo-notifications",
       "@sentry/react-native",
       "expo-sharing",
-      "expo-status-bar"
+      "expo-status-bar",
+      "@react-native-community/datetimepicker"
     ],
     "ios": {
       "supportsTablet": true,
@@ -19,8 +30,19 @@
     },
     "android": {
       "package": "com.tsinsagar.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./cpanel-site/apple-touch-icon.png",
+        "backgroundColor": "#F8F7F1"
+      },
       "permissions": [
         "POST_NOTIFICATIONS"
+      ],
+      "allowBackup": false,
+      "versionCode": 2,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
       ]
     }
   }

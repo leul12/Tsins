@@ -57,33 +57,30 @@ Deno.serve(async (request) => {
     return Response.json({ error: "Only the pregnancy owner can invite a partner" }, { status: 403, headers: corsHeaders });
   }
 
-  const { data: existingUser, error: existingUserError } = await admin
-    .from("users")
-    .select("id")
-    .eq("email", email)
-    .maybeSingle();
-  if (existingUserError) {
-    return Response.json({ error: "Could not check the invited account" }, { status: 500, headers: corsHeaders });
-  }
-  if (existingUser) {
-    const { error: memberInsertError } = await admin
-      .from("members")
-      .upsert({ pregnancy_id: pregnancyId, user_id: existingUser.id, role: "partner" });
-    if (memberInsertError) {
-      return Response.json({ error: "Could not add the existing account" }, { status: 500, headers: corsHeaders });
-    }
-    return Response.json({ ok: true, existingAccount: true }, { headers: corsHeaders });
-  }
-
   const { error: inviteRowError } = await admin
     .from("pregnancy_invites")
     .upsert({ pregnancy_id: pregnancyId, email, invited_by: user.id }, { onConflict: "pregnancy_id,email" });
   if (inviteRowError) {
     return Response.json({ error: "Could not save invitation" }, { status: 500, headers: corsHeaders });
   }
-  const scheme = Deno.env.get("APP_SCHEME") ?? "tsinsagar";
+
+  // Someone who already has an account must accept from inside the app. They are
+  // never added to a pregnancy without choosing to join it.
+  const { data: existingUser, error: existingUserError } = await admin
+    .from("users")
+    .select("id")
+    .eq("email", email)
+    .limit(1);
+  if (existingUserError) {
+    return Response.json({ error: "Could not check the invited account" }, { status: 500, headers: corsHeaders });
+  }
+  if (existingUser.length > 0) return Response.json({ ok: true }, { headers: corsHeaders });
+
+  // The email link opens a web page, because the partner usually has not
+  // installed the app yet. They choose a password there.
+  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://tsinsagar.com").replace(/\/$/, "");
   const { error: emailError } = await admin.auth.admin.inviteUserByEmail(email, {
-    redirectTo: `${scheme}://invite?pregnancy=${encodeURIComponent(pregnancyId)}`,
+    redirectTo: `${siteUrl}/auth/`,
   });
   if (emailError) {
     await admin.from("pregnancy_invites").delete().eq("pregnancy_id", pregnancyId).eq("email", email);

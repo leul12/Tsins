@@ -1,10 +1,29 @@
 export function gestationalWeek(dueDate: string, today = new Date()): number {
   if (!dueDate) return 1;
-  const due = new Date(`${dueDate}T12:00:00`);
-  const start = new Date(due);
-  start.setDate(start.getDate() - 280);
-  const elapsedDays = Math.floor((today.getTime() - start.getTime()) / 86400000);
-  return Math.max(1, Math.min(42, Math.floor(elapsedDays / 7) + 1));
+  const age = gestationalAgeFromDueDate(dueDate, today);
+  return Math.max(1, Math.min(42, age.weeks + 1));
+}
+
+export function gestationalAgeFromDueDate(dueDate: string, onDate = new Date()): { weeks: number; days: number } {
+  if (!isDateValue(dueDate)) throw new RangeError("Choose a valid estimated due date.");
+  const [year, month, day] = dueDate.split("-").map(Number);
+  const dueDay = Date.UTC(year, month - 1, day);
+  const currentDay = Date.UTC(onDate.getFullYear(), onDate.getMonth(), onDate.getDate());
+  const elapsedDays = Math.max(0, Math.min(300, Math.floor((currentDay - dueDay) / 86400000) + 280));
+  return { weeks: Math.floor(elapsedDays / 7), days: elapsedDays % 7 };
+}
+
+export function dueDateFromGestationalAge(weeks: number, days: number, assessedOn: string): string {
+  if (!Number.isInteger(weeks) || weeks < 0 || weeks > 42) {
+    throw new RangeError("Gestational weeks must be between 0 and 42.");
+  }
+  if (!Number.isInteger(days) || days < 0 || days > 6) {
+    throw new RangeError("Additional gestational days must be between 0 and 6.");
+  }
+  if (!isDateValue(assessedOn)) throw new RangeError("Choose a valid assessment date.");
+  const [year, month, day] = assessedOn.split("-").map(Number);
+  const due = new Date(Date.UTC(year, month - 1, day) + (280 - weeks * 7 - days) * 86400000);
+  return due.toISOString().slice(0, 10);
 }
 
 export function visitDate(dueDate: string, week: number): string {
@@ -62,8 +81,34 @@ export function buildSchedule(dueDate: string): AppDataCheckup[] {
   return Array.from(generated.values()).sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
 }
 
+/** Two visits cannot share an exact time, so nudge a clash by a second. */
+export function uniqueScheduledAt(scheduledAt: string, others: string[]): string {
+  const taken = new Set(others.map((value) => new Date(value).getTime()));
+  let time = new Date(scheduledAt).getTime();
+  while (taken.has(time)) time += 1000;
+  return new Date(time).toISOString();
+}
+
+/** Reminders arrive at 9:00, or two hours ahead for a same-day reminder. */
+export function reminderTime(scheduledAt: string, daysBefore: number): Date {
+  const date = new Date(scheduledAt);
+  if (daysBefore <= 0) {
+    date.setHours(date.getHours() - 2);
+    return date;
+  }
+  date.setDate(date.getDate() - daysBefore);
+  date.setHours(9, 0, 0, 0);
+  return date;
+}
+
 function keyFor(label: string): string {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+}
+
+function isDateValue(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
 type AppDataCheckup = import("../types").Checkup;
